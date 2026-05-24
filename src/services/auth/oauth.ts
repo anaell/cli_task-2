@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { env } from "../../config/env";
 
 /**
  * This function below returns a random string (like a3f9c2...).
@@ -27,4 +28,22 @@ export function generateCodeVerifier(): string {
  */
 export function generateCodeChallenge(verifier: string): string {
   return crypto.createHash("sha256").update(verifier).digest("base64url");
+}
+
+// The function below builds the github oauth url
+export function buildGithubOAuthUrl(
+  state: string,
+  code_challenge: string,
+): string {
+  const params = new URLSearchParams({
+    client_id: env.githubClientId,
+    redirect_uri: env.githubCallbackUrl,
+    state,
+    code_challenge,
+    code_challenge_method: "S256",
+  });
+
+  return `${env.githubAuthUrl}?${params.toString()}`;
+
+  // return `${env.githubAuthUrl}?client_id=${env.githubClientId}&redirect_uri=${env.githubCallbackUrl}&state=${state}&code_challenge=${code_challenge}&code_challenge_method=S256`;
 }

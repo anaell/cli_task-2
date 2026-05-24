@@ -1,7 +1,9 @@
-import * as jwt from "jsonwebtoken";
+// Not needed as of now. The issue that prompted using this as a quick fix has been resolved
 
-export const JWT_Decoder = (token: string) => {
-  const decoded_jwt = jwt.decode(token);
+// import * as jwt from "jsonwebtoken";
 
-  return decoded_jwt;
-};
+// export const JWT_Decoder = (token: string) => {
+//   const decoded_jwt = jwt.decode(token);
+
+//   return decoded_jwt;
+// };

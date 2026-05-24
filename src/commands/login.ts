@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { LoginService } from "../services/login.service";
+import { LoginService } from "../services/auth/login.service";
 
 export const loginCommand = new Command("login")
   .description("Authenticate with Github")
